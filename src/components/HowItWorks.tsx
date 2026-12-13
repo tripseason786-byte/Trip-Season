@@ -38,7 +38,7 @@ export function HowItWorks() {
           action={
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-pine-600"
+              className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700"
             >
               Start Planning
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -69,13 +69,13 @@ export function HowItWorks() {
 
                   <span
                     className={`relative flex size-12 items-center justify-center rounded-xl transition-colors duration-300 ${
-                      last ? "bg-pine-500 text-white" : "bg-pine-50 text-pine-600 group-hover:bg-pine-600 group-hover:text-white"
+                      last ? "bg-brand-500 text-white" : "bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white"
                     }`}
                   >
                     <Icon size={22} strokeWidth={1.7} aria-hidden />
                   </span>
 
-                  <p className={`relative mt-6 text-[0.68rem] font-semibold tracking-[0.18em] uppercase ${last ? "text-sky-300" : "text-pine-600"}`}>
+                  <p className={`relative mt-6 text-[0.68rem] font-semibold tracking-[0.18em] uppercase ${last ? "text-sky-300" : "text-brand-600"}`}>
                     Step {i + 1}
                   </p>
                   <h3 className={`relative mt-1.5 text-[1.08rem] leading-snug font-bold ${last ? "text-white" : "text-navy-900"}`}>{title}</h3>
@@ -85,7 +85,7 @@ export function HowItWorks() {
                 {!last ? (
                   <span
                     aria-hidden
-                    className="absolute top-12 -right-[1.1rem] z-10 hidden size-8 items-center justify-center rounded-full bg-white text-pine-600 shadow-md ring-1 ring-navy-900/10 lg:flex"
+                    className="absolute top-12 -right-[1.1rem] z-10 hidden size-8 items-center justify-center rounded-full bg-white text-brand-600 shadow-md ring-1 ring-navy-900/10 lg:flex"
                   >
                     <ChevronRight size={16} />
                   </span>

@@ -56,7 +56,7 @@ export function PackagesSection() {
                     {p.title}
                   </h3>
                   <p className="mt-1.5 flex items-center gap-1.5 text-[0.8rem] text-slate-ink">
-                    <MapPin size={13} className="shrink-0 text-pine-600" aria-hidden />
+                    <MapPin size={13} className="shrink-0 text-brand-600" aria-hidden />
                     <span className="truncate">{p.places.join(" · ")}</span>
                   </p>
                   <p className="mt-3 line-clamp-2 flex-1 text-[0.9rem] leading-relaxed text-slate-ink">{p.description}</p>
@@ -79,7 +79,7 @@ export function PackagesSection() {
                       <EnquireLink
                         packageName={p.title}
                         ariaLabel={`Enquire now about ${p.title}`}
-                        className="group/btn inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-navy-900 text-[0.85rem] font-semibold text-white transition-colors duration-300 hover:bg-pine-600"
+                        className="group/btn inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-brand-600 text-[0.85rem] font-semibold text-white transition-colors duration-300 hover:bg-brand-700"
                       >
                         Enquire Now
                         <ArrowUpRight size={15} className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden />

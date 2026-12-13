@@ -22,7 +22,7 @@ export function homeJsonLd() {
         legalName: site.legalName,
         description: site.description,
         url: site.url,
-        logo: `${site.url}/logo.svg`,
+        logo: `${site.url}/logo.png`,
         image: `${site.url}/images/hero-dal-lake.jpg`,
         telephone: site.phone.e164,
         email: site.email,

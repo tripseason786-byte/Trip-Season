@@ -97,7 +97,7 @@ export function WhyChooseUs() {
             <Reveal as="li" key={title} delay={(i % 2) * 0.08} className="w-[80%] shrink-0 snap-start sm:w-auto">
               <article className="group flex h-full flex-col rounded-2xl bg-white p-6 ring-1 ring-navy-900/[0.06] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(11,31,58,0.3)]">
                 <div className="flex items-center gap-3.5">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-pine-50 text-pine-600 transition-colors duration-500 group-hover:bg-pine-600 group-hover:text-white group-hover:ring-pine-600">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-500 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
                     <Icon size={21} strokeWidth={1.7} aria-hidden />
                   </span>
                   <h3 className="text-[1.02rem] leading-snug font-bold text-navy-900">{title}</h3>

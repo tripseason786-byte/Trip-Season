@@ -32,10 +32,10 @@ export function SectionHeading({
         <p
           className={`mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase ${
             centered ? "justify-center" : ""
-          } ${dark ? "text-sky-300" : "text-pine-600"}`}
+          } ${dark ? "text-sky-300" : "text-brand-600"}`}
         >
           <span className="tabular-nums">{index}</span>
-          <span aria-hidden className={`h-px w-8 ${dark ? "bg-sky-300/60" : "bg-pine-600/50"}`} />
+          <span aria-hidden className={`h-px w-8 ${dark ? "bg-sky-300/60" : "bg-brand-600/50"}`} />
           {eyebrow}
         </p>
         <h2

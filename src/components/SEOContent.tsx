@@ -153,7 +153,7 @@ export function SEOContent() {
                 aria-labelledby={`${b.id}-title`}
                 className="flex scroll-mt-28 flex-col rounded-2xl bg-ivory p-6 ring-1 ring-navy-900/[0.06] transition-shadow duration-500 hover:shadow-[0_22px_44px_-26px_rgba(11,31,58,0.3)] sm:p-7"
               >
-                <span className="flex size-9 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-pine-600 shadow-sm ring-1 ring-navy-900/[0.06] tabular-nums">
+                <span className="flex size-9 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-brand-600 shadow-sm ring-1 ring-navy-900/[0.06] tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 id={`${b.id}-title`} className="mt-4 text-[1.12rem] leading-snug font-bold text-navy-900">

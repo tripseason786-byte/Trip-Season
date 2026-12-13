@@ -23,7 +23,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
           <div
             key={f.question}
             className={`rounded-xl bg-white ring-1 transition-all duration-500 ${
-              isOpen ? "shadow-[0_18px_40px_-24px_rgba(11,31,58,0.35)] ring-pine-600/30" : "ring-navy-900/[0.07] hover:ring-navy-900/20"
+              isOpen ? "shadow-[0_18px_40px_-24px_rgba(11,31,58,0.35)] ring-brand-600/30" : "ring-navy-900/[0.07] hover:ring-navy-900/20"
             }`}
           >
             <h3>
@@ -37,7 +37,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
               >
                 <span
                   aria-hidden
-                  className={`font-display text-sm font-bold tabular-nums transition-colors ${isOpen ? "text-pine-600" : "text-navy-900/30"}`}
+                  className={`font-display text-sm font-bold tabular-nums transition-colors ${isOpen ? "text-brand-600" : "text-navy-900/30"}`}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -46,7 +46,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
                 </span>
                 <span
                   className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-500 ease-out-soft ${
-                    isOpen ? "rotate-45 bg-pine-600 text-white" : "bg-ivory text-navy-900 group-hover:bg-navy-900 group-hover:text-white"
+                    isOpen ? "rotate-45 bg-brand-600 text-white" : "bg-ivory text-navy-900 group-hover:bg-navy-900 group-hover:text-white"
                   }`}
                   aria-hidden
                 >

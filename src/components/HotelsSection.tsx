@@ -65,7 +65,7 @@ export function HotelsSection() {
                   </EnquireLink>
                   <span
                     aria-hidden
-                    className="flex size-9 items-center justify-center rounded-full bg-white text-navy-900 transition-all duration-300 group-hover:bg-pine-500 group-hover:text-white"
+                    className="flex size-9 items-center justify-center rounded-full bg-white text-navy-900 transition-all duration-300 group-hover:bg-brand-500 group-hover:text-white"
                   >
                     <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

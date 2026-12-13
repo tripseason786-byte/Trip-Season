@@ -103,14 +103,14 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
   const whatsappUrl = whatsappLink(buildMessage(values, source));
 
   const field =
-    "peer w-full rounded-md border border-navy-900/15 bg-white px-3 text-[0.9rem] text-charcoal placeholder:text-slate-ink/50 transition-colors duration-200 hover:border-navy-900/30 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/15 focus:outline-none aria-[invalid=true]:border-red-600";
+    "peer w-full rounded-md border border-navy-900/15 bg-white px-3 text-[0.9rem] text-charcoal placeholder:text-slate-ink/50 transition-colors duration-200 hover:border-navy-900/30 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 focus:outline-none aria-[invalid=true]:border-red-600";
   const label = "mb-1 block text-[0.74rem] font-semibold tracking-wide text-navy-900/80";
   const h = "h-10";
 
   if (status === "sent") {
     return (
       <div role="status" className="flex flex-col items-start gap-4 py-2">
-        <CircleCheck className="text-pine-600" size={36} strokeWidth={1.6} aria-hidden />
+        <CircleCheck className="text-brand-600" size={36} strokeWidth={1.6} aria-hidden />
         <div>
           <p className="font-display text-xl font-bold text-navy-900">Thank you, {values.name.split(" ")[0]}!</p>
           <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-ink">
@@ -126,7 +126,7 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
             <Phone size={16} aria-hidden /> Call us
           </a>
         </div>
-        <button type="button" onClick={() => { setStatus("idle"); setValues(initial); }} className="text-sm font-medium text-pine-600 underline-offset-4 hover:underline">
+        <button type="button" onClick={() => { setStatus("idle"); setValues(initial); }} className="text-sm font-medium text-brand-600 underline-offset-4 hover:underline">
           Start a new enquiry
         </button>
       </div>
@@ -172,14 +172,14 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
   );
   const nameField = (
     <div>
-      <label htmlFor={`${uid}-name`} className={label}>{variant === "compact" ? "Name" : "Full name"} <span className="text-pine-600">*</span></label>
+      <label htmlFor={`${uid}-name`} className={label}>{variant === "compact" ? "Name" : "Full name"} <span className="text-brand-600">*</span></label>
       <input type="text" autoComplete="name" required placeholder="Your name" {...a11y("name")} value={values.name} onChange={set("name")} className={`${field} ${h}`} />
       {err("name")}
     </div>
   );
   const phoneField = (
     <div>
-      <label htmlFor={`${uid}-phone`} className={label}>Phone number <span className="text-pine-600">*</span></label>
+      <label htmlFor={`${uid}-phone`} className={label}>Phone number <span className="text-brand-600">*</span></label>
       <input type="tel" inputMode="tel" autoComplete="tel" required placeholder="+91 98XXX XXXXX" {...a11y("phone")} value={values.phone} onChange={set("phone")} className={`${field} ${h}`} />
       {err("phone")}
     </div>
@@ -240,7 +240,7 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
       <button
         type="submit"
         disabled={status === "sending"}
-        className={`group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full disabled:cursor-wait disabled:opacity-80 bg-navy-900 px-6 font-semibold text-white shadow-[0_8px_24px_-12px_rgba(11,31,58,0.7)] transition-all duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0 h-12`}
+        className={`group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full disabled:cursor-wait disabled:opacity-80 bg-brand-600 px-6 font-semibold text-white shadow-[0_8px_24px_-12px_rgba(200,75,24,0.7)] transition-all duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 h-12`}
       >
         {status === "sending" ? (
           <>

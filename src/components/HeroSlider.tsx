@@ -145,7 +145,7 @@ export function HeroSlider() {
           <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center">
             <a
               href={slide.href}
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-pine-600 px-5 font-semibold sm:h-13 sm:gap-6 sm:pr-5 sm:pl-7 text-white shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-pine-500"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 font-semibold sm:h-13 sm:gap-6 sm:pr-5 sm:pl-7 text-white shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-500"
             >
               Explore
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -168,7 +168,7 @@ export function HeroSlider() {
                       aria-label={`Show ${s.name}`}
                       className="relative block h-24 w-full overflow-hidden rounded-xl text-left ring-1 ring-white/25 sm:h-28"
                     >
-                      <Image src={(s.cardImage ?? s.image).src} alt="" fill sizes="33vw" quality={65} className="object-cover" />
+                      <Image src={(s.cardImage ?? s.image).src} alt="" fill sizes="33vw" quality={70} className="object-cover" />
                       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
                       <span className="absolute inset-x-2 bottom-1.5 truncate font-display text-[0.78rem] font-bold text-white">{s.name}</span>
                     </button>
@@ -273,7 +273,7 @@ export function HeroSlider() {
                           alt=""
                           fill
                           sizes="(min-width: 1024px) 260px, 210px"
-                          quality={80}
+                          quality={75}
                           className="object-cover transition-transform duration-700 group-hover:scale-110"
                         />
                         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />

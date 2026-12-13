@@ -78,7 +78,7 @@ export function Header() {
           >
             <WhatsAppIcon size={17} className="text-whatsapp" /> WhatsApp
           </a>
-          <EnquireLink className="hidden rounded-full bg-pine-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pine-700 md:inline-flex">
+          <EnquireLink className="hidden rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 md:inline-flex">
             Get Free Quote
           </EnquireLink>
           <button
@@ -121,7 +121,7 @@ export function Header() {
                 <a href={`tel:${site.phone.e164}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-900/15 py-3 font-semibold text-navy-900">
                   <Phone size={17} aria-hidden /> Call
                 </a>
-                <EnquireLink onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-full bg-pine-600 py-3 font-semibold text-white">
+                <EnquireLink onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-full bg-brand-600 py-3 font-semibold text-white">
                   Get Free Quote
                 </EnquireLink>
               </li>

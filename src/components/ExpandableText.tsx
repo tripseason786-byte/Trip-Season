@@ -41,7 +41,7 @@ export function ExpandableText({ children, className = "" }: { children: ReactNo
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="mt-3 inline-flex items-center gap-1 text-[0.85rem] font-semibold text-pine-600 hover:text-pine-700"
+          className="mt-3 inline-flex items-center gap-1 text-[0.85rem] font-semibold text-brand-600 hover:text-brand-700"
         >
           {open ? "Show less" : "Read more"}
           <ChevronDown size={15} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden />

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Logo } from "./ui/Logo";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircleCheck, Loader2, Minus, Phone, Plus, ShieldCheck, Sparkles, X } from "lucide-react";
 import { reviewCountLabel, site, whatsappLink } from "@/data/site";
@@ -93,7 +94,7 @@ export function EnquiryModal() {
   );
 
   const field =
-    "h-12 w-full rounded-xl border border-navy-900/12 bg-ivory/60 px-4 text-[0.95rem] text-charcoal placeholder:text-slate-ink/45 transition-all duration-200 hover:border-navy-900/25 focus:border-pine-600 focus:bg-white focus:ring-4 focus:ring-pine-600/10 focus:outline-none aria-[invalid=true]:border-red-500";
+    "h-12 w-full rounded-xl border border-navy-900/12 bg-ivory/60 px-4 text-[0.95rem] text-charcoal placeholder:text-slate-ink/45 transition-all duration-200 hover:border-navy-900/25 focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-600/10 focus:outline-none aria-[invalid=true]:border-red-500";
   const label = "mb-1.5 block text-[0.76rem] font-semibold tracking-wide text-navy-900/75";
   const { rating } = site.googleRating;
 
@@ -117,9 +118,12 @@ export function EnquiryModal() {
             className="-z-10 object-cover"
           />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/95 via-navy-950/45 to-navy-950/20" />
+          <div className="flex flex-col items-start gap-4">
+          <Logo tone="light" />
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase ring-1 ring-white/25 backdrop-blur-md">
             <Sparkles size={13} aria-hidden /> Free trip planning
           </span>
+          </div>
           <div>
             <p className="font-display text-[1.7rem] leading-tight font-extrabold">Your Kashmir trip, planned by locals.</p>
             <ul className="mt-5 space-y-2.5 text-sm text-white/85">
@@ -152,7 +156,7 @@ export function EnquiryModal() {
 
           {status === "sent" ? (
             <div role="status" className="flex min-h-[22rem] flex-col justify-center">
-              <span className="flex size-14 items-center justify-center rounded-full bg-pine-50 text-pine-600">
+              <span className="flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                 <CircleCheck size={30} strokeWidth={1.8} aria-hidden />
               </span>
               <p className="mt-5 font-display text-2xl font-bold text-navy-900">Thank you, {name.trim().split(" ")[0]}!</p>
@@ -170,12 +174,12 @@ export function EnquiryModal() {
             </div>
           ) : (
             <>
-              <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-pine-600 uppercase">Get a free quote</p>
+              <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-brand-600 uppercase">Get a free quote</p>
               <h2 id={`${uid}-title`} className="mt-1.5 pr-10 font-display text-[1.6rem] leading-tight font-bold text-navy-900">
                 Plan your Kashmir trip
               </h2>
               {context.packageName ? (
-                <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-pine-50 px-3 py-1 text-[0.8rem] font-medium text-pine-700">
+                <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[0.8rem] font-medium text-brand-700">
                   <Sparkles size={13} className="shrink-0" aria-hidden />
                   <span className="truncate">{context.packageName}</span>
                 </p>
@@ -269,7 +273,7 @@ export function EnquiryModal() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="group mt-2 inline-flex h-13 w-full disabled:cursor-wait disabled:opacity-80 items-center justify-center gap-2 rounded-xl bg-pine-600 font-semibold text-white shadow-[0_14px_30px_-14px_rgba(47,107,79,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-pine-700"
+                  className="group mt-2 inline-flex h-13 w-full disabled:cursor-wait disabled:opacity-80 items-center justify-center gap-2 rounded-xl bg-brand-600 font-semibold text-white shadow-[0_14px_30px_-14px_rgba(200,75,24,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700"
                 >
                   {status === "sending" ? (
                     <>
@@ -283,7 +287,7 @@ export function EnquiryModal() {
                   )}
                 </button>
                 <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-ink/80">
-                  <ShieldCheck size={13} className="text-pine-600" aria-hidden /> Your details are only used to plan your trip.
+                  <ShieldCheck size={13} className="text-brand-600" aria-hidden /> Your details are only used to plan your trip.
                 </p>
               </form>
             </>

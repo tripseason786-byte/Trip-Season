@@ -3,14 +3,6 @@ export type PhotoCredit = { file: string; title: string; author: string; license
 
 export const photoCredits: PhotoCredit[] = [
   {
-    "file": "/images/pkg-couple.jpg",
-    "title": "Traditional shikara on Dal lake in Srinagar, Jammu and Kashmir, India.jpg",
-    "author": "Jyoti Chiring",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Traditional_shikara_on_Dal_lake_in_Srinagar,_Jammu_and_Kashmir,_India.jpg"
-  },
-  {
     "file": "/images/contact-bg.jpg",
     "title": "Betaab Valley Pahalgam.jpg",
     "author": "Hums4r",

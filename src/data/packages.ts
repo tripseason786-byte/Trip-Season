@@ -22,8 +22,8 @@ export const packages: TourPackage[] = [
     startingPrice: 16999,
     places: ["Srinagar", "Gulmarg", "Pahalgam"],
     image: {
-      src: "/images/pkg-family-kashmir.jpg",
-      alt: "A smiling family sitting on a flower meadow by a river with a shikara, houseboats and snow-capped mountains behind, Kashmir",
+      src: "/images/pkg-family-group.jpg",
+      alt: "A Trip Season group of families with children standing in front of their tour bus, Kashmir",
     },
   },
   {
@@ -36,8 +36,8 @@ export const packages: TourPackage[] = [
     startingPrice: 19999,
     places: ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg"],
     image: {
-      src: "/images/pkg-honeymoon-kashmir.jpg",
-      alt: "A couple wrapped in a blanket sharing hot drinks by a lantern and roses on a snowy lakeside deck, with houseboats and snow-capped mountains behind, Kashmir",
+      src: "/images/pkg-honeymoon-couple.jpg",
+      alt: "A happy couple in winter jackets on a Trip Season trip, with snowy pine-covered mountains behind, Kashmir",
     },
   },
   {
@@ -50,8 +50,8 @@ export const packages: TourPackage[] = [
     startingPrice: 14999,
     places: ["Srinagar", "Gulmarg", "Sonamarg"],
     image: {
-      src: "/images/pkg-couple.jpg",
-      alt: "Traditional shikara gliding across a calm Dal Lake in the early morning, Srinagar",
+      src: "/images/pkg-couple-dal-lake.jpg",
+      alt: "Trip Season travellers holding \"We love Trip Season\" letters by Dal Lake at dusk, with lit houseboats behind, Srinagar",
     },
   },
   {
@@ -64,8 +64,8 @@ export const packages: TourPackage[] = [
     startingPrice: 24999,
     places: ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg"],
     image: {
-      src: "/images/pkg-luxury-kashmir.jpg",
-      alt: "A luxury lakeside suite deck with plush seating, candles and flowers overlooking houseboats, a shikara and snow-capped mountains at dusk, Kashmir",
+      src: "/images/pkg-group-tour.jpg",
+      alt: "A large Trip Season tour group from Mumbai posing with Trip Season letters in front of their tempo travellers, Kashmir",
     },
   },
   {

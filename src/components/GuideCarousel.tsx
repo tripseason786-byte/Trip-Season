@@ -63,7 +63,7 @@ export function GuideCarousel({ children, label }: { children: ReactNode; label:
         </div>
         <div aria-hidden className="relative h-1 max-w-xs flex-1 overflow-hidden rounded-full bg-navy-900/10">
           <span
-            className="absolute inset-y-0 left-0 rounded-full bg-pine-600 transition-[width] duration-300"
+            className="absolute inset-y-0 left-0 rounded-full bg-brand-600 transition-[width] duration-300"
             style={{ width: `${Math.max(12, progress * 100)}%` }}
           />
         </div>

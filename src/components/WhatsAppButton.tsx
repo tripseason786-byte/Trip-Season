@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { FileText, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
 import { EnquireLink } from "./EnquireLink";
 import { WhatsAppIcon } from "./ui/icons";
@@ -26,25 +26,20 @@ export function WhatsAppButton() {
 }
 
 function MobileEnquiryBar() {
+  const btn = "flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[0.72rem] font-semibold leading-none text-white";
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/10 bg-white/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-15px_rgba(11,31,58,0.3)] backdrop-blur-md lg:hidden">
-      <div className="mx-auto grid max-w-xl grid-cols-[auto_auto_1fr] gap-2">
-        <a href={`tel:${site.phone.e164}`} aria-label="Call Trip Season" className="flex size-12 items-center justify-center rounded-full border border-navy-900/15 text-navy-900">
-          <Phone size={20} aria-hidden />
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-navy-950 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-12px_rgba(7,20,38,0.55)] lg:hidden">
+      <nav aria-label="Contact Trip Season" className="mx-auto grid max-w-xl grid-cols-[1fr_1fr_1.35fr] gap-2">
+        <a href={`tel:${site.phone.e164}`} className={`${btn} bg-white/10 ring-1 ring-white/15`}>
+          <Phone size={18} aria-hidden /> Call Now
         </a>
-        <a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Trip Season on WhatsApp"
-          className="flex size-12 items-center justify-center rounded-full bg-whatsapp text-white"
-        >
-          <WhatsAppIcon size={24} />
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn} bg-whatsapp`}>
+          <WhatsAppIcon size={19} /> WhatsApp
         </a>
-        <EnquireLink className="flex h-12 items-center justify-center rounded-full bg-navy-900 px-4 font-semibold text-white">
-          Get Free Quote
+        <EnquireLink className={`${btn} bg-brand-600 text-[0.8rem]`}>
+          <FileText size={18} aria-hidden /> Get Free Quote
         </EnquireLink>
-      </div>
+      </nav>
     </div>
   );
 }
