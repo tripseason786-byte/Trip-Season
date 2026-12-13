@@ -14,8 +14,8 @@ export const site = {
   description:
     "Trip Season is a Kashmir-based tour operator in Sopore offering customised Kashmir tour packages, honeymoon and family holidays, hotel bookings and Dal Lake houseboat stays.",
 
-  // PLACEHOLDER: replace with the live domain before launch (also set NEXT_PUBLIC_SITE_URL).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tripseason.example.com",
+  // Live domain. NEXT_PUBLIC_SITE_URL (set in Vercel) overrides it.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://kashmir.tripseason.in",
 
   phone: {
     display: "+91 60056 52221",
