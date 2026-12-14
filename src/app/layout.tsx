@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
+import Script from "next/script";
 import { MotionProvider } from "@/components/ui/Motion";
 import { site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap", weight: ["500", "600", "700", "800"] });
+
+/** Google Tag Manager container. Loaded after the page is interactive so it never slows the first paint. */
+const GTM_ID = "GTM-5TXCR2KC";
 
 const title = "Kashmir Tour Packages – Plan Your Perfect Kashmir Holiday | Trip Season";
 const description =
@@ -67,6 +71,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-IN" className={`${inter.variable} ${manrope.variable} antialiased`}>
       <body className="min-h-dvh">
         <MotionProvider>{children}</MotionProvider>
+        <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
       </body>
     </html>
   );
