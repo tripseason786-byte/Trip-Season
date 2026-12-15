@@ -7,8 +7,6 @@ export type HeroSlide = {
   tagline: string;
   description: string;
   image: { src: string; alt: string };
-  /** Optional photo for the slide card on the right; falls back to `image`. */
-  cardImage?: { src: string; alt: string };
   /** Optional portrait photo used as the background on phones and small tablets. */
   mobileImage?: { src: string; alt: string };
   /** Where the slide's Explore button goes. */
@@ -57,10 +55,6 @@ export const heroSlides: HeroSlide[] = [
       src: "/images/hero-gulmarg-winter.jpg",
       alt: "A snow-covered log cabin with festive lights and a decorated pine tree beneath snowy peaks at sunset, Gulmarg, Kashmir",
     },
-    cardImage: {
-      src: "/images/card-gulmarg-gondola.jpg",
-      alt: "Red gondola cabins above snowy slopes and pine trees in Gulmarg, Kashmir",
-    },
     href: "#kashmir-winter-tour-packages",
   },
   {
@@ -73,10 +67,6 @@ export const heroSlides: HeroSlide[] = [
     image: {
       src: "/images/hero-sonamarg-snow.jpg",
       alt: "A wide snowfield and pine forest below snow-capped mountains under a blue sky, Sonamarg, Kashmir",
-    },
-    cardImage: {
-      src: "/images/card-sonamarg-snow.jpg",
-      alt: "Snow-covered pine trees, wooden cottages and a fenced trail below white peaks in Sonamarg, Kashmir",
     },
     href: "#kashmir-honeymoon-packages",
   },

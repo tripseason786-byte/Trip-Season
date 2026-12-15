@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Logo } from "./ui/Logo";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircleCheck, Loader2, Phone, ShieldCheck, Sparkles, X } from "lucide-react";
-import { packages } from "@/data/packages";
+import { packagePreferences } from "@/data/packages";
 import { reviewCountLabel, site, whatsappLink } from "@/data/site";
 import { sendEnquiry } from "@/lib/sendEnquiry";
 import { GoogleIcon, StarRow, WhatsAppIcon } from "./ui/icons";
@@ -245,13 +245,14 @@ export function EnquiryModal() {
                 </div>
 
                 <div>
-                  <label htmlFor={`${uid}-pkg`} className={label}>Interested Package</label>
+                  <label htmlFor={`${uid}-pkg`} className={label}>Package Preference</label>
                   <select id={`${uid}-pkg`} value={pkg} onChange={(e) => setPkg(e.target.value)} className={`${field} pr-10`}>
-                    <option value="">Not sure yet / Custom trip</option>
-                    {pkg && !packages.some((x) => x.title === pkg) ? <option value={pkg}>{pkg}</option> : null}
-                    {packages.map((x) => (
-                      <option key={x.slug} value={x.title}>
-                        {x.title} ({x.duration})
+                    <option value="">Help me choose</option>
+                    {/* Keep the package/place the popup was opened from as a choice too */}
+                    {pkg && !packagePreferences.includes(pkg) ? <option value={pkg}>{pkg}</option> : null}
+                    {packagePreferences.map((x) => (
+                      <option key={x} value={x}>
+                        {x}
                       </option>
                     ))}
                   </select>

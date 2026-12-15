@@ -27,7 +27,8 @@ export const site = {
     defaultMessage:
       "Hello Trip Season, I'd like to plan a Kashmir trip. Please share package details.",
   },
-  email: "enquiry.tripseason@gmail.com",
+  // Shown on the website. Enquiry emails are delivered to ENQUIRY_TO (see .env.example).
+  email: "info@tripseason.in",
 
   address: {
     street: "Tawheed Bagh, Down Town",
@@ -76,5 +77,4 @@ export const navLinks = [
   { href: "#packages", label: "Packages" },
   { href: "#hotels", label: "Hotels" },
   { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
 ] as const;

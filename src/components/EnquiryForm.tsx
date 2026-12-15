@@ -208,7 +208,7 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
           {dateField}
           {travellersField}
           <div className="sm:col-span-2">
-            <label htmlFor={`${uid}-packageName`} className={label}>Package preference</label>
+            <label htmlFor={`${uid}-packageName`} className={label}>Package Preference</label>
             <select {...a11y("packageName")} value={values.packageName} onChange={set("packageName")} className={`${field} ${h}`}>
               <option value="">Help me choose</option>
               {packagePreferences.map((p) => <option key={p} value={p}>{p}</option>)}

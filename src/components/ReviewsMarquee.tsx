@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { EnquireLink } from "./EnquireLink";
 import { reviewCountLabel, site } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
 import { GoogleIcon, StarRow } from "./ui/icons";
@@ -35,13 +36,11 @@ export function ReviewsMarquee() {
   return (
     <div id="reviews" className="scroll-mt-20 border-b border-navy-900/[0.06] bg-white">
       <div className="container-page flex flex-col gap-5 py-6 md:flex-row md:items-center md:gap-8">
-        {/* Rating summary */}
-        <a
-          href={site.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Rated ${rating.toFixed(1)} out of 5 on Google from ${reviewsLabel} reviews. Opens Google Maps.`}
-          className="group flex w-full shrink-0 flex-col gap-2 rounded-2xl bg-white p-4 shadow-[0_1px_3px_rgba(60,64,67,0.15),0_4px_12px_-4px_rgba(60,64,67,0.15)] ring-1 ring-black/[0.04] transition-shadow hover:shadow-[0_2px_6px_rgba(60,64,67,0.2),0_10px_24px_-8px_rgba(60,64,67,0.25)] md:w-60"
+        {/* Rating summary: opens the enquiry popup */}
+        <EnquireLink
+          note="Clicked the Google reviews card"
+          ariaLabel={`Rated ${rating.toFixed(1)} out of 5 on Google from ${reviewsLabel} reviews. Get a free quote.`}
+          className="flex w-full cursor-pointer transition-shadow hover:shadow-[0_2px_6px_rgba(60,64,67,0.2),0_10px_24px_-8px_rgba(60,64,67,0.25)] shrink-0 flex-col gap-2 rounded-2xl bg-white p-4 shadow-[0_1px_3px_rgba(60,64,67,0.15),0_4px_12px_-4px_rgba(60,64,67,0.15)] ring-1 ring-black/[0.04] md:w-60"
         >
           <span className="flex items-center justify-between gap-3 md:flex-col md:items-start md:gap-2">
             <span className="flex items-baseline gap-1.5">
@@ -53,10 +52,10 @@ export function ReviewsMarquee() {
               <StarRow rating={rating} size={16} />
             </span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[0.8rem] whitespace-nowrap text-[#1a73e8] group-hover:underline">
+          <span className="inline-flex items-center gap-1 text-[0.8rem] whitespace-nowrap text-[#1a73e8]">
             Based on {reviewsLabel} reviews <ArrowUpRight size={13} aria-hidden />
           </span>
-        </a>
+        </EnquireLink>
 
         {/* Sliding reviews */}
         <section

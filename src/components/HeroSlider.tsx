@@ -3,7 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import { useCallback, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { heroSlides as slides, type HeroSlide } from "@/data/heroSlides";
 import { reviewCountLabel, site } from "@/data/site";
 import { EnquireLink } from "./EnquireLink";
@@ -46,7 +46,6 @@ export function HeroSlider() {
 
   const slide = slides[active];
   // The places that follow the active one, in order.
-  const upcoming = Array.from({ length: count - 1 }, (_, k) => (active + 1 + k) % count);
   const autoplay = !reduce;
 
   return (
@@ -156,29 +155,9 @@ export function HeroSlider() {
             </EnquireLink>
           </div>
 
-          {/* Phones and tablets: next places as small tiles, then rating + progress */}
+          {/* Phones and tablets: rating + progress */}
           <div className="mt-7 lg:hidden">
-            <ul className="grid grid-cols-3 gap-2.5">
-              {upcoming.slice(0, 3).map((i) => {
-                const s = slides[i];
-                return (
-                  <li key={s.id}>
-                    <EnquireLink
-                      packageName={`${s.name} trip`}
-                      note={`Clicked the ${s.name} card on the homepage`}
-                      ariaLabel={`Plan a ${s.name} trip: get a free quote`}
-                      className="relative block h-24 w-full overflow-hidden rounded-xl text-left ring-1 ring-white/25 sm:h-28"
-                    >
-                      <Image src={(s.cardImage ?? s.image).src} alt="" fill sizes="33vw" quality={70} className="object-cover" />
-                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
-                      <span className="absolute inset-x-2 bottom-1.5 truncate font-display text-[0.78rem] font-bold text-white">{s.name}</span>
-                    </EnquireLink>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-4 flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <a
                 href={site.googleMapsUrl}
                 target="_blank"
@@ -213,10 +192,9 @@ export function HeroSlider() {
           </div>
         </div>
 
-        {/* Upcoming places as cards; the row runs off the right edge of the screen */}
-        <div className="relative hidden lg:block">
-          {/* On large screens it sits in the gap above the shorter cards, level with the first card */}
-          <div className="mb-6 flex pr-5 lg:absolute lg:top-0 lg:right-0 lg:z-10 lg:mb-0 lg:pr-0">
+        {/* Desktop: Google rating at the top, slide controls at the bottom */}
+        <div className="hidden h-full flex-col items-end justify-between py-2 lg:flex">
+          <div className="flex">
             {/* Google rating: links to the public listing so anyone can check it */}
             <a
               href={site.googleMapsUrl}
@@ -239,64 +217,9 @@ export function HeroSlider() {
               </span>
             </a>
           </div>
-          <ul className="flex snap-x snap-mandatory items-end gap-4 overflow-x-auto pb-2 [scrollbar-width:none] lg:w-max lg:snap-none lg:gap-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
-            {upcoming.map((i, pos) => {
-              const s = slides[i];
-              const lead = pos === 0;
-              return (
-                <m.li
-                  key={s.id}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7, delay: 0.08 * pos, ease }}
-                  className="shrink-0 snap-start"
-                >
-                  <EnquireLink
-                    packageName={`${s.name} trip`}
-                    note={`Clicked the ${s.name} card on the homepage`}
-                    ariaLabel={`Plan a ${s.name} trip: get a free quote`}
-                    className="group block text-left"
-                  >
-                    <span className="mb-3 block px-1">
-                      <span className="block font-display text-[0.95rem] font-bold text-white lg:text-base">{s.name}</span>
-                      <span className="mt-0.5 block text-[0.72rem] tracking-wide text-white/65">{s.tagline}</span>
-                    </span>
-                    <span
-                      className={`relative block overflow-hidden rounded-2xl bg-white/10 p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/25 backdrop-blur-md transition-all duration-500 group-hover:-translate-y-2 group-hover:ring-white/60 ${
-                        lead
-                          ? "h-60 w-44 sm:h-72 sm:w-52 lg:h-[min(23rem,50svh)] lg:w-64"
-                          : "h-52 w-40 sm:h-60 sm:w-44 lg:h-[min(19rem,41svh)] lg:w-52"
-                      }`}
-                    >
-                      <span className="relative block size-full overflow-hidden rounded-xl">
-                        <Image
-                          src={(s.cardImage ?? s.image).src}
-                          alt=""
-                          fill
-                          sizes="(min-width: 1024px) 260px, 210px"
-                          quality={75}
-                          className="object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />
-                        <span aria-hidden className="absolute bottom-3 left-3.5 font-display text-sm font-bold text-white/90 tabular-nums">
-                          {pad(i + 1)}
-                        </span>
-                      </span>
-                      <span
-                        aria-hidden
-                        className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-md transition-colors duration-300 group-hover:bg-white"
-                      >
-                        <ArrowUpRight size={17} />
-                      </span>
-                    </span>
-                  </EnquireLink>
-                </m.li>
-              );
-            })}
-          </ul>
 
           {/* Arrows + progress */}
-          <div className="mt-7 flex items-center gap-5 pr-5 lg:pr-0">
+          <div className="flex w-full max-w-md items-center justify-end gap-5">
             <div className="flex gap-2.5">
               <button
                 type="button"

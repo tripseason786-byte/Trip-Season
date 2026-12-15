@@ -22,8 +22,8 @@ export const packages: TourPackage[] = [
     startingPrice: 16999,
     places: ["Srinagar", "Gulmarg", "Pahalgam"],
     image: {
-      src: "/images/pkg-family-group.jpg",
-      alt: "A Trip Season group of families with children standing in front of their tour bus, Kashmir",
+      src: "/images/pkg-family-guests.jpg",
+      alt: "A Trip Season family group with children relaxing together in their hotel lounge in Kashmir",
     },
   },
   {
@@ -36,8 +36,8 @@ export const packages: TourPackage[] = [
     startingPrice: 19999,
     places: ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg"],
     image: {
-      src: "/images/pkg-honeymoon-couple.jpg",
-      alt: "A happy couple in winter jackets on a Trip Season trip, with snowy pine-covered mountains behind, Kashmir",
+      src: "/images/pkg-honeymoon-guests.jpg",
+      alt: "A smiling newly married couple holding a Trip Season welcome board on arrival in Kashmir",
     },
   },
   {
@@ -50,8 +50,8 @@ export const packages: TourPackage[] = [
     startingPrice: 14999,
     places: ["Srinagar", "Gulmarg", "Sonamarg"],
     image: {
-      src: "/images/pkg-couple-dal-lake.jpg",
-      alt: "Trip Season travellers holding \"We love Trip Season\" letters by Dal Lake at dusk, with lit houseboats behind, Srinagar",
+      src: "/images/pkg-couple-guests.jpg",
+      alt: "A happy couple with a Trip Season welcome board beside their private cab in Kashmir",
     },
   },
   {
@@ -64,8 +64,8 @@ export const packages: TourPackage[] = [
     startingPrice: 24999,
     places: ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg"],
     image: {
-      src: "/images/pkg-group-tour.jpg",
-      alt: "A large Trip Season tour group from Mumbai posing with Trip Season letters in front of their tempo travellers, Kashmir",
+      src: "/images/pkg-luxury-guests.jpg",
+      alt: "Trip Season guests with a welcome board at the reception of a premium hotel in Kashmir",
     },
   },
   {
@@ -78,8 +78,8 @@ export const packages: TourPackage[] = [
     startingPrice: 12499,
     places: ["Srinagar", "Gulmarg", "Pahalgam"],
     image: {
-      src: "/images/pkg-budget-kashmir.jpg",
-      alt: "Four friends with backpacks taking a selfie on the grass by Dal Lake, with a tent, a shikara, houseboats and snow-capped mountains behind, Kashmir",
+      src: "/images/pkg-budget-guests.jpg",
+      alt: "A large Trip Season tour group with Trip Season letters in front of their tempo travellers in Pahalgam, Kashmir",
     },
   },
   {
@@ -92,17 +92,12 @@ export const packages: TourPackage[] = [
     startingPrice: 18999,
     places: ["Srinagar", "Gulmarg", "Sonamarg"],
     image: {
-      src: "/images/pkg-winter-kashmir.jpg",
-      alt: "A snow-covered log cabin with glowing lanterns beside a river, pine forest and red gondola cabins below snowy peaks, Kashmir in winter",
+      src: "/images/pkg-winter-guests.jpg",
+      alt: "Four Trip Season travellers in winter jackets holding a welcome board on the snow-covered meadow of Gulmarg, Kashmir",
     },
   },
 ];
 
 /** Options shown in the "Package preference" dropdown of the enquiry forms. */
-export const packagePreferences = [
-  ...packages.map((p) => p.title),
-  "Kashmir Tour Package with Hotel",
-  "Hotel Booking Only",
-  "Houseboat Stay",
-  "Custom Itinerary",
-];
+/** "Package Preference" options shown in the enquiry forms. */
+export const packagePreferences = ["Budget Friendly", "Deluxe Package", "Premium Package", "Luxury Package"];

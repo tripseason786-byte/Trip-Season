@@ -7,13 +7,14 @@ import { WhatsAppIcon } from "./ui/icons";
 export function WhatsAppButton() {
   return (
     <>
-      <div className="fixed right-6 bottom-6 z-40 hidden flex-col items-end gap-3 lg:flex">
+      {/* Floating Call + WhatsApp. On phones it sits just above the bottom action bar. */}
+      <div className="fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-2.5 lg:right-6 lg:bottom-6 lg:gap-3">
       <a
         href={`tel:${site.phone.e164}`}
         aria-label={`Call Trip Season on ${site.phone.display}`}
-        className="group flex items-center gap-0 rounded-full bg-brand-600 p-3.5 text-white shadow-[0_12px_32px_-10px_rgba(200,75,24,0.7)] transition-all duration-500 ease-out-soft hover:gap-2.5 hover:bg-brand-700 hover:pr-5"
+        className="group flex items-center gap-0 rounded-full bg-brand-600 p-3 text-white lg:p-3.5 shadow-[0_12px_32px_-10px_rgba(200,75,24,0.7)] transition-all duration-500 ease-out-soft hover:gap-2.5 hover:bg-brand-700 hover:pr-5"
       >
-        <Phone size={26} aria-hidden />
+        <Phone size={24} aria-hidden />
         <span className="max-w-0 overflow-hidden text-sm font-semibold whitespace-nowrap transition-all duration-500 ease-out-soft group-hover:max-w-40">
           {site.phone.display}
         </span>
@@ -23,9 +24,9 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Trip Season on WhatsApp"
-        className="group flex items-center gap-0 rounded-full bg-whatsapp p-3.5 text-white shadow-[0_12px_32px_-10px_rgba(31,168,85,0.7)] transition-all duration-500 ease-out-soft hover:gap-2.5 hover:pr-5"
+        className="group flex items-center gap-0 rounded-full bg-whatsapp p-3 text-white lg:p-3.5 shadow-[0_12px_32px_-10px_rgba(31,168,85,0.7)] transition-all duration-500 ease-out-soft hover:gap-2.5 hover:pr-5"
       >
-        <WhatsAppIcon size={28} />
+        <WhatsAppIcon size={26} />
         <span className="max-w-0 overflow-hidden text-sm font-semibold whitespace-nowrap transition-all duration-500 ease-out-soft group-hover:max-w-40">
           Chat with us
         </span>
