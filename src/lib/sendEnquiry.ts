@@ -18,38 +18,37 @@ export type EnquiryPayload = {
  */
 const FALLBACK_INBOX = "enquiry.tripseason@gmail.com";
 
-/**
- * Web3Forms access key (free at web3forms.com; it is emailed to the inbox that receives
- * the enquiries). It is meant to be public, so it can live in the code. Leave it empty
- * to skip Web3Forms.
- */
 /** Each service gets this long before we move on, so the button never spins for long. */
 const STEP_TIMEOUT_MS = 8000;
 
+/**
+ * Web3Forms access key (backup only). It is meant to be public, so it can live in the
+ * code. Leave it empty to skip Web3Forms.
+ */
 const WEB3FORMS_KEY = "257f18d3-9fc2-4ba3-8b3b-9f8e356b0a2d";
 
 /**
- * Sends an enquiry. Order: Web3Forms (if a key is set), then /api/enquiry (Gmail SMTP),
- * then FormSubmit. The first one that succeeds wins, so the customer never sees an error
- * just because one service is down or not set up.
+ * Sends an enquiry. Order: /api/enquiry (Gmail App Password, to ENQUIRY_TO), then
+ * Web3Forms, then FormSubmit as backups. The first one that succeeds wins, so the
+ * customer never sees an error just because one service is down.
  */
 export async function sendEnquiry(payload: EnquiryPayload): Promise<boolean> {
   if (payload.website) return true; // honeypot: pretend success for bots
-  if (WEB3FORMS_KEY && (await sendViaWeb3Forms(payload))) return true;
   try {
     const res = await fetch("/api/enquiry", {
       method: "POST",
-      signal: AbortSignal.timeout(STEP_TIMEOUT_MS),
+      signal: AbortSignal.timeout(STEP_TIMEOUT_MS + 4000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     if (res.ok) return true;
     console.warn("Enquiry: /api/enquiry failed with", res.status);
-    // Bad input or rate limit: the fallback would not help.
+    // Bad input or rate limit: the backups would not help.
     if (res.status === 422 || res.status === 429 || res.status === 400) return false;
   } catch {
     console.warn("Enquiry: /api/enquiry timed out or was unreachable");
   }
+  if (WEB3FORMS_KEY && (await sendViaWeb3Forms(payload))) return true;
   return sendViaFormSubmit(payload);
 }
 
