@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { Logo } from "./ui/Logo";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CircleCheck, Loader2, Minus, Phone, Plus, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowRight, CircleCheck, Loader2, Phone, ShieldCheck, Sparkles, X } from "lucide-react";
+import { packages } from "@/data/packages";
 import { reviewCountLabel, site, whatsappLink } from "@/data/site";
 import { sendEnquiry } from "@/lib/sendEnquiry";
 import { GoogleIcon, StarRow, WhatsAppIcon } from "./ui/icons";
@@ -33,6 +34,10 @@ export function EnquiryModal() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [travellers, setTravellers] = useState(2);
+  const [pkg, setPkg] = useState("");
+  const [date, setDate] = useState("");
+  /** Earliest pickable travel date; set when the popup opens (the page itself is prerendered). */
+  const [today, setToday] = useState<string>();
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [honeypot, setHoneypot] = useState("");
@@ -41,13 +46,29 @@ export function EnquiryModal() {
     const onOpen = (e: Event) => {
       const detail = (e as CustomEvent<OpenEnquiryDetail>).detail ?? {};
       setContext(detail);
+      setPkg(detail.packageName ?? "");
+      const now = new Date();
+      setToday(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`);
       setStatus("idle");
       setErrors({});
       dialog.current?.showModal();
       document.documentElement.style.overflow = "hidden";
     };
+    // Any photo marked with data-enquire opens the popup when clicked (but not the
+    // links, buttons or form fields placed on top of it). Its value pre-fills the package.
+    const onPhotoClick = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      const photo = target?.closest<HTMLElement>("[data-enquire]");
+      if (!photo || target?.closest("a, button, input, textarea, select, label, dialog")) return;
+      const packageName = photo.dataset.enquire || undefined;
+      window.dispatchEvent(new CustomEvent<OpenEnquiryDetail>(OPEN_ENQUIRY_EVENT, { detail: { packageName } }));
+    };
     window.addEventListener(OPEN_ENQUIRY_EVENT, onOpen);
-    return () => window.removeEventListener(OPEN_ENQUIRY_EVENT, onOpen);
+    document.addEventListener("click", onPhotoClick);
+    return () => {
+      window.removeEventListener(OPEN_ENQUIRY_EVENT, onOpen);
+      document.removeEventListener("click", onPhotoClick);
+    };
   }, []);
 
   const close = () => dialog.current?.close();
@@ -69,13 +90,20 @@ export function EnquiryModal() {
       name: name.trim(),
       phone: phone.trim(),
       travellers: String(travellers),
-      packageName: context.packageName,
+      packageName: pkg || undefined,
+      date: date || undefined,
       message: context.note,
       source: "Quick enquiry popup",
       website: honeypot,
     });
-    if (ok) window.dataLayer?.push({ event: "generate_lead", form_location: "Quick enquiry popup", package: context.packageName || "not set" });
-    setStatus(ok ? "sent" : "failed");
+    if (ok) window.dataLayer?.push({ event: "generate_lead", form_location: "Quick enquiry popup", package: pkg || "not set" });
+    // Full page load (not client navigation) so the thank-you page always opens fresh.
+    if (ok) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload is wanted here
+      window.location.assign("/thank-you");
+      return;
+    }
+    setStatus("failed");
   }
 
   // Same details as a ready-to-send WhatsApp message (shown after sending, and as a fallback).
@@ -86,7 +114,8 @@ export function EnquiryModal() {
       `Name: ${name.trim()}`,
       `Phone: ${phone.trim()}`,
       `Travellers: ${travellers}`,
-      context.packageName && `Package: ${context.packageName}`,
+      pkg && `Package: ${pkg}`,
+      date && `Travel date: ${date}`,
       context.note && `Note: ${context.note}`,
     ]
       .filter((l): l is string => typeof l === "string")
@@ -97,6 +126,7 @@ export function EnquiryModal() {
     "h-12 w-full rounded-xl border border-navy-900/12 bg-ivory/60 px-4 text-[0.95rem] text-charcoal placeholder:text-slate-ink/45 transition-all duration-200 hover:border-navy-900/25 focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-600/10 focus:outline-none aria-[invalid=true]:border-red-500";
   const label = "mb-1.5 block text-[0.76rem] font-semibold tracking-wide text-navy-900/75";
   const { rating } = site.googleRating;
+
 
   return (
     <dialog
@@ -178,23 +208,16 @@ export function EnquiryModal() {
               <h2 id={`${uid}-title`} className="mt-1.5 pr-10 font-display text-[1.6rem] leading-tight font-bold text-navy-900">
                 Plan your Kashmir trip
               </h2>
-              {context.packageName ? (
-                <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[0.8rem] font-medium text-brand-700">
-                  <Sparkles size={13} className="shrink-0" aria-hidden />
-                  <span className="truncate">{context.packageName}</span>
-                </p>
-              ) : (
-                <p className="mt-2 text-sm text-slate-ink">Share three quick details. We reply within working hours.</p>
-              )}
+              <p className="mt-2 text-sm text-slate-ink">Share a few quick details. We reply within working hours.</p>
 
-              <form noValidate onSubmit={onSubmit} className="mt-6 space-y-4">
+              <form noValidate onSubmit={onSubmit} className="mt-5 space-y-3.5">
                 <div>
-                  <label htmlFor={`${uid}-name`} className={label}>Your name</label>
+                  <label htmlFor={`${uid}-name`} className={label}>Full Name</label>
                   <input
                     id={`${uid}-name`}
                     type="text"
                     autoComplete="name"
-                    placeholder="e.g. Priya Sharma"
+                    placeholder="Your name"
                     value={name}
                     onChange={(e) => { setName(e.target.value); if (errors.name) setErrors((er) => ({ ...er, name: undefined })); }}
                     aria-invalid={errors.name ? true : undefined}
@@ -205,13 +228,13 @@ export function EnquiryModal() {
                 </div>
 
                 <div>
-                  <label htmlFor={`${uid}-phone`} className={label}>Phone / WhatsApp number</label>
+                  <label htmlFor={`${uid}-phone`} className={label}>Phone Number</label>
                   <input
                     id={`${uid}-phone`}
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="+91 98XXX XXXXX"
+                    placeholder="+91 98765 43210"
                     value={phone}
                     onChange={(e) => { setPhone(e.target.value); if (errors.phone) setErrors((er) => ({ ...er, phone: undefined })); }}
                     aria-invalid={errors.phone ? true : undefined}
@@ -222,29 +245,45 @@ export function EnquiryModal() {
                 </div>
 
                 <div>
-                  <span id={`${uid}-trav`} className={label}>Travellers</span>
-                  <div role="group" aria-labelledby={`${uid}-trav`} className="flex h-12 items-center justify-between rounded-xl border border-navy-900/12 bg-ivory/60 px-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setTravellers((t) => Math.max(MIN_TRAVELLERS, t - 1))}
-                      disabled={travellers <= MIN_TRAVELLERS}
-                      aria-label="Fewer travellers"
-                      className="flex size-9 items-center justify-center rounded-lg bg-white text-navy-900 shadow-sm ring-1 ring-navy-900/10 transition-colors hover:bg-navy-900 hover:text-white disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-navy-900"
-                    >
-                      <Minus size={16} aria-hidden />
-                    </button>
-                    <output aria-live="polite" className="font-display text-base font-bold text-navy-900 tabular-nums">
-                      {travellers} {travellers === 1 ? "person" : "people"}
-                    </output>
-                    <button
-                      type="button"
-                      onClick={() => setTravellers((t) => Math.min(MAX_TRAVELLERS, t + 1))}
-                      disabled={travellers >= MAX_TRAVELLERS}
-                      aria-label="More travellers"
-                      className="flex size-9 items-center justify-center rounded-lg bg-white text-navy-900 shadow-sm ring-1 ring-navy-900/10 transition-colors hover:bg-navy-900 hover:text-white disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-navy-900"
-                    >
-                      <Plus size={16} aria-hidden />
-                    </button>
+                  <label htmlFor={`${uid}-pkg`} className={label}>Interested Package</label>
+                  <select id={`${uid}-pkg`} value={pkg} onChange={(e) => setPkg(e.target.value)} className={`${field} pr-10`}>
+                    <option value="">Not sure yet / Custom trip</option>
+                    {pkg && !packages.some((x) => x.title === pkg) ? <option value={pkg}>{pkg}</option> : null}
+                    {packages.map((x) => (
+                      <option key={x.slug} value={x.title}>
+                        {x.title} ({x.duration})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor={`${uid}-date`} className={label}>Travel Date</label>
+                    <input
+                      id={`${uid}-date`}
+                      type="date"
+                      min={today}
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      className={`${field} px-3`}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${uid}-trav`} className={label}>No. of Travellers</label>
+                    <input
+                      id={`${uid}-trav`}
+                      type="number"
+                      inputMode="numeric"
+                      min={MIN_TRAVELLERS}
+                      max={MAX_TRAVELLERS}
+                      value={travellers}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        setTravellers(Number.isFinite(n) ? Math.min(MAX_TRAVELLERS, Math.max(MIN_TRAVELLERS, Math.round(n))) : MIN_TRAVELLERS);
+                      }}
+                      className={field}
+                    />
                   </div>
                 </div>
 

@@ -96,7 +96,13 @@ export function EnquiryForm({ variant = "full", source }: { variant?: Variant; s
       website: honeypot,
     });
     if (ok) window.dataLayer?.push({ event: "generate_lead", form_location: source, package: values.packageName || "not set" });
-    setStatus(ok ? "sent" : "failed");
+    // Full page load (not client navigation) so the thank-you page always opens fresh.
+    if (ok) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload is wanted here
+      window.location.assign("/thank-you");
+      return;
+    }
+    setStatus("failed");
   }
 
   // The same details as a ready-to-send WhatsApp message (after sending, and as a fallback).

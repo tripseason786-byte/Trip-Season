@@ -54,7 +54,8 @@ export function HeroSlider() {
       role="region"
       aria-roledescription="carousel"
       aria-label="Kashmir destinations"
-      className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden bg-navy-950 lg:h-[100svh] lg:min-h-[640px]"
+      data-enquire={`${slides[active].name} trip`}
+      className="relative isolate cursor-pointer min-h-[calc(100svh-4.5rem)] overflow-hidden bg-navy-950 lg:h-[100svh] lg:min-h-[640px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -162,16 +163,16 @@ export function HeroSlider() {
                 const s = slides[i];
                 return (
                   <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => go(i)}
-                      aria-label={`Show ${s.name}`}
+                    <EnquireLink
+                      packageName={`${s.name} trip`}
+                      note={`Clicked the ${s.name} card on the homepage`}
+                      ariaLabel={`Plan a ${s.name} trip: get a free quote`}
                       className="relative block h-24 w-full overflow-hidden rounded-xl text-left ring-1 ring-white/25 sm:h-28"
                     >
                       <Image src={(s.cardImage ?? s.image).src} alt="" fill sizes="33vw" quality={70} className="object-cover" />
                       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
                       <span className="absolute inset-x-2 bottom-1.5 truncate font-display text-[0.78rem] font-bold text-white">{s.name}</span>
-                    </button>
+                    </EnquireLink>
                   </li>
                 );
               })}
@@ -250,10 +251,10 @@ export function HeroSlider() {
                   transition={{ duration: 0.7, delay: 0.08 * pos, ease }}
                   className="shrink-0 snap-start"
                 >
-                  <button
-                    type="button"
-                    onClick={() => go(i)}
-                    aria-label={`Show ${s.name}`}
+                  <EnquireLink
+                    packageName={`${s.name} trip`}
+                    note={`Clicked the ${s.name} card on the homepage`}
+                    ariaLabel={`Plan a ${s.name} trip: get a free quote`}
                     className="group block text-left"
                   >
                     <span className="mb-3 block px-1">
@@ -288,7 +289,7 @@ export function HeroSlider() {
                         <ArrowUpRight size={17} />
                       </span>
                     </span>
-                  </button>
+                  </EnquireLink>
                 </m.li>
               );
             })}

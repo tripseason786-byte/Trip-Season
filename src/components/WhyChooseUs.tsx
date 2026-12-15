@@ -46,7 +46,7 @@ export function WhyChooseUs() {
       <div className="container-page grid gap-5 lg:grid-cols-12">
         {/* Photo panel with the heading and verifiable facts */}
         <Reveal className="lg:col-span-5">
-          <div className="relative isolate flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-2xl p-7 text-white md:p-9">
+          <div data-enquire="" className="relative isolate flex h-full min-h-[30rem] cursor-pointer flex-col justify-end overflow-hidden rounded-2xl p-7 text-white md:p-9">
             <Image
               src="/images/hero-kashmir-valley.jpg"
               alt=""

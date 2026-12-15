@@ -130,6 +130,10 @@ export async function POST(request: Request) {
       port: 465,
       secure: true,
       auth: { user, pass: pass.replace(/\s/g, "") },
+      // Fail fast so the visitor is not left waiting if Gmail is slow or rejects the login.
+      connectionTimeout: 5000,
+      greetingTimeout: 5000,
+      socketTimeout: 7000,
     });
     await transporter.sendMail({
       from: `"Trip Season Website" <${user}>`,
