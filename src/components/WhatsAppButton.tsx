@@ -1,14 +1,13 @@
-import { FileText, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
-import { EnquireLink } from "./EnquireLink";
 import { WhatsAppIcon } from "./ui/icons";
 
-/** Floating WhatsApp button (desktop & tablet) and a sticky action bar on mobile. */
+/** Floating Call and WhatsApp buttons. */
 export function WhatsAppButton() {
   return (
     <>
-      {/* Floating Call + WhatsApp. On phones it sits just above the bottom action bar. */}
-      <div className="fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-2.5 lg:right-6 lg:bottom-6 lg:gap-3">
+      {/* Floating Call + WhatsApp, on every screen size */}
+      <div className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-2.5 lg:right-6 lg:bottom-6 lg:gap-3">
       <a
         href={`tel:${site.phone.e164}`}
         aria-label={`Call Trip Season on ${site.phone.display}`}
@@ -32,27 +31,6 @@ export function WhatsAppButton() {
         </span>
       </a>
       </div>
-
-      <MobileEnquiryBar />
     </>
-  );
-}
-
-function MobileEnquiryBar() {
-  const btn = "flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[0.72rem] font-semibold leading-none text-white";
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 bg-navy-950 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-12px_rgba(7,20,38,0.55)] lg:hidden">
-      <nav aria-label="Contact Trip Season" className="mx-auto grid max-w-xl grid-cols-[1fr_1fr_1.35fr] gap-2">
-        <a href={`tel:${site.phone.e164}`} className={`${btn} bg-white/10 ring-1 ring-white/15`}>
-          <Phone size={18} aria-hidden /> Call Now
-        </a>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn} bg-whatsapp`}>
-          <WhatsAppIcon size={19} /> WhatsApp
-        </a>
-        <EnquireLink className={`${btn} bg-brand-600 text-[0.8rem]`}>
-          <FileText size={18} aria-hidden /> Get Free Quote
-        </EnquireLink>
-      </nav>
-    </div>
   );
 }

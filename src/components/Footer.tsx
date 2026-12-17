@@ -25,7 +25,7 @@ export function Footer({ base = "" }: { base?: string }) {
   const activeSocials = socials.filter((s) => site.social[s.key]);
 
   return (
-    <footer className="bg-navy-950 pb-24 text-white lg:pb-0">
+    <footer className="bg-navy-950 pb-20 text-white lg:pb-0">
       <div className="container-page grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <Logo tone="light" size="lg" />
